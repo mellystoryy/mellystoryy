@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>MELLY STORYY OFFICIAL</title>
+<meta name="description" content="Platform streaming video & toko produk digital premium.">
+<meta name="theme-color" content="#050510">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-logo">MELLY STORYY OFFICIAL</div>
+  <div class="loading-bar"></div>
+</div>
+
+<!-- AUTH -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">MELLY STORYY</div>
+    <div class="auth-subtitle">Platform Streaming & Produk Digital Premium</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" data-mode="login">Masuk</button>
+      <button class="auth-tab" id="tabRegister" data-mode="register">Daftar</button>
+    </div>
+    <form id="authForm" autocomplete="on">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-input" id="authUsername" placeholder="Masukkan username" required minlength="3" maxlength="30">
+      </div>
+      <div class="form-group" id="emailGroup" style="display:none">
+        <label class="form-label">Email (opsional, untuk pemulihan)</label>
+        <input type="email" class="form-input" id="authEmail" placeholder="nama@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="password-wrap">
+          <input type="password" class="form-input" id="authPassword" placeholder="Minimal 6 karakter" required minlength="6">
+          <button type="button" class="password-toggle" id="pwToggle" aria-label="Tampilkan password">
+            <i data-lucide="eye"></i>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" id="authSubmit">
+        <span class="btn-text">Masuk</span>
+      </button>
+    </form>
+    <button class="auth-link" id="forgotLink">Lupa password?</button>
+    <div class="auth-note">Dengan masuk, Anda menyetujui Ketentuan Layanan dan Kebijakan Privasi kami.</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+  <button class="mobile-toggle" id="mobileToggle"><i data-lucide="menu"></i></button>
+  <div class="overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">MELLY STORYY</div>
+      <div class="sidebar-subtitle">OFFICIAL</div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button class="nav-item active" data-page="home"><i data-lucide="home"></i>HOME</button>
+      <button class="nav-item" data-page="streaming"><i data-lucide="play-circle"></i>STREAMING</button>
+      <button class="nav-item" data-page="products"><i data-lucide="shopping-bag"></i>PRODUK</button>
+      <button class="nav-item" data-page="categories"><i data-lucide="layers"></i>KATEGORI</button>
+      <button class="nav-item" data-page="history"><i data-lucide="history"></i>RIWAYAT</button>
+      <button class="nav-item" data-page="downloads"><i data-lucide="download"></i>DOWNLOAD</button>
+      <button class="nav-item" data-page="favorites"><i data-lucide="heart"></i>FAVORIT</button>
+      <button class="nav-item" data-page="profile"><i data-lucide="user"></i>PROFIL</button>
+      <button class="nav-item" data-page="settings"><i data-lucide="settings"></i>PENGATURAN</button>
+      <button class="nav-item hidden" data-page="admin" id="navAdmin"><i data-lucide="shield"></i>DASHBOARD ADMIN</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div style="flex:1;min-width:0">
+          <div class="user-name" id="userName">User</div>
+          <div class="user-role" id="userRole">MEMBER</div>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-block btn-sm" id="logoutBtn"><i data-lucide="log-out"></i>Keluar</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- HOME -->
+    <section class="page active" data-page="home">
+      <div class="page-header">
+        <h1 class="page-title">Beranda</h1>
+        <p class="page-desc">Temukan video terbaru dan produk digital premium</p>
+      </div>
+      <div id="homeContent"></div>
+    </section>
+
+    <!-- STREAMING -->
+    <section class="page" data-page="streaming">
+      <div class="page-header">
+        <h1 class="page-title">Streaming</h1>
+        <p class="page-desc">Jelajahi semua video yang tersedia</p>
+      </div>
+      <div class="search-bar">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="streamSearch" placeholder="Cari video...">
+      </div>
+      <div class="chips" id="streamCategories"></div>
+      <div id="streamGrid" class="grid grid-3"></div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="page" data-page="products">
+      <div class="page-header">
+        <h1 class="page-title">Produk Digital</h1>
+        <p class="page-desc">Produk digital premium siap beli</p>
+      </div>
+      <div class="search-bar">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="productSearch" placeholder="Cari produk...">
+      </div>
+      <div class="chips" id="productCategories"></div>
+      <div id="productGrid" class="grid grid-3"></div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="page" data-page="categories">
+      <div class="page-header">
+        <h1 class="page-title">Kategori</h1>
+        <p class="page-desc">Jelajahi berdasarkan kategori</p>
+      </div>
+      <div class="mb-16"><h3 style="font-size:1.1rem;margin-bottom:12px">Kategori Video</h3></div>
+      <div id="catVideos" class="grid grid-4 mb-16"></div>
+      <div class="mb-16"><h3 style="font-size:1.1rem;margin-bottom:12px">Kategori Produk</h3></div>
+      <div id="catProducts" class="grid grid-4"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="page" data-page="history">
+      <div class="page-header">
+        <h1 class="page-title">Riwayat</h1>
+        <p class="page-desc">Riwayat transaksi dan tontonan Anda</p>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="transactions">Transaksi</button>
+        <button class="tab" data-tab="watched">Riwayat Tontonan</button>
+      </div>
+      <div id="historyContent"></div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section class="page" data-page="downloads">
+      <div class="page-header">
+        <h1 class="page-title">Download</h1>
+        <p class="page-desc">Produk digital yang sudah Anda beli</p>
+      </div>
+      <div id="downloadsContent"></div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="page" data-page="favorites">
+      <div class="page-header">
+        <h1 class="page-title">Favorit</h1>
+        <p class="page-desc">Video yang Anda sukai</p>
+      </div>
+      <div id="favoritesGrid" class="grid grid-3"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" data-page="profile">
+      <div class="page-header">
+        <h1 class="page-title">Profil</h1>
+        <p class="page-desc">Informasi akun Anda</p>
+      </div>
+      <div id="profileContent"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" data-page="settings">
+      <div class="page-header">
+        <h1 class="page-title">Pengaturan</h1>
+        <p class="page-desc">Konfigurasi aplikasi dan privasi</p>
+      </div>
+      <div id="settingsContent"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="page" data-page="admin">
+      <div class="page-header">
+        <h1 class="page-title">Dashboard Admin</h1>
+        <p class="page-desc">Kelola seluruh konten dan pengguna</p>
+      </div>
+      <div class="tabs" id="adminTabs">
+        <button class="tab active" data-atab="overview">Ringkasan</button>
+        <button class="tab" data-atab="products">Produk</button>
+        <button class="tab" data-atab="videos">Video</button>
+        <button class="tab" data-atab="transactions">Transaksi</button>
+        <button class="tab" data-atab="users">Pengguna</button>
+        <button class="tab" data-atab="roles">Role</button>
+      </div>
+      <div id="adminContent"></div>
+    </section>
+
+    <!-- VIDEO DETAIL -->
+    <section class="page" data-page="video-detail">
+      <div id="videoDetailContent"></div>
+    </section>
+
+    <!-- PRODUCT DETAIL -->
+    <section class="page" data-page="product-detail">
+      <div id="productDetailContent"></div>
+    </section>
+
+    <!-- 404 -->
+    <section class="page" data-page="404">
+      <div class="error-404">
+        <div class="error-code">404</div>
+        <h2 style="margin:12px 0">Halaman Tidak Ditemukan</h2>
+        <p class="text-muted" style="margin-bottom:20px">Halaman yang Anda cari tidak tersedia.</p>
+        <button class="btn btn-primary" onclick="go('home')" style="width:auto"><i data-lucide="home"></i>Kembali ke Beranda</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modals -->
+<div class="modal" id="modal">
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script type="module" src="./app.js"></script></html>
