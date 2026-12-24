@@ -1,0 +1,71 @@
+{
+  "rules": {
+    "meta": {
+      "bootstrap_completed": {
+        ".read": "auth != null",
+        ".write": "!data.exists() && auth != null"
+      }
+    },
+    "users": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER' || root.child('users').child(auth.uid).child('role').val() == 'ADMIN' || root.child('users').child(auth.uid).child('role').val() == 'OWNER')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER')",
+        ".write": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER')",
+        "role": {
+          ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER' || root.child('users').child(auth.uid).child('role').val() == 'OWNER' && newData.val() != 'DEVELOPER' && newData.val() != 'FOUNDER' && newData.val() != 'OWNER')"
+        }
+      }
+    },
+    "usernames": {
+      ".read": "auth != null",
+      ".write": "auth != null && (!data.exists() || data.val() == auth.uid)"
+    },
+    "roles": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER' || root.child('users').child(auth.uid).child('role').val() == 'OWNER')",
+      "$role": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER') || ($role != 'DEVELOPER' && $role != 'FOUNDER')"
+      }
+    },
+    "products": {
+      ".read": "auth != null",
+      "$pid": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER' || root.child('users').child(auth.uid).child('role').val() == 'OWNER' || root.child('users').child(auth.uid).child('role').val() == 'ADMIN')",
+        "stock": {
+          ".write": "auth != null"
+        }
+      }
+    },
+    "videos": {
+      ".read": "auth != null",
+      "$vid": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER' || root.child('users').child(auth.uid).child('role').val() == 'OWNER' || root.child('users').child(auth.uid).child('role').val() == 'ADMIN')",
+        "views": {
+          ".write": "auth != null"
+        }
+      }
+    },
+    "transactions": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER' || root.child('users').child(auth.uid).child('role').val() == 'OWNER' || root.child('users').child(auth.uid).child('role').val() == 'ADMIN' || root.child('users').child(auth.uid).child('role').val() == 'HELPER')",
+      "$tid": {
+        ".read": "auth != null && (data.child('uid').val() == auth.uid || root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() == auth.uid && newData.child('status').val() == 'PENDING_PAYMENT') || (data.child('uid').val() == auth.uid && (newData.child('status').val() == 'PENDING_VERIFICATION' || newData.child('status').val() == data.child('status').val())) || root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER' || root.child('users').child(auth.uid).child('role').val() == 'ADMIN' || root.child('users').child(auth.uid).child('role').val() == 'OWNER')",
+        "status": {
+          ".write": "auth != null && (data.parent().child('uid').val() == auth.uid && (newData.val() == 'PENDING_VERIFICATION' || newData.val() == 'CANCELLED') || root.child('users').child(auth.uid).child('role').val() == 'DEVELOPER' || root.child('users').child(auth.uid).child('role').val() == 'FOUNDER' || root.child('users').child(auth.uid).child('role').val() == 'ADMIN' || root.child('users').child(auth.uid).child('role').val() == 'OWNER' || root.child('users').child(auth.uid).child('role').val() == 'HELPER')"
+        }
+      }
+    },
+    "watchHistory": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "favorites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    }
+  }
+}
