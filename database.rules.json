@@ -1,0 +1,78 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null && (root.child('userRoles').child(auth.uid).val() == 'DEVELOPER' || root.child('userRoles').child(auth.uid).val() == 'FOUNDER' || root.child('userRoles').child(auth.uid).val() == 'OWNER' || root.child('userRoles').child(auth.uid).val() == 'ADMIN')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('userRoles').child(auth.uid).val() == 'DEVELOPER' || root.child('userRoles').child(auth.uid).val() == 'FOUNDER' || root.child('userRoles').child(auth.uid).val() == 'OWNER' || root.child('userRoles').child(auth.uid).val() == 'ADMIN')",
+        ".write": "auth != null && auth.uid == $uid && (!data.exists() || (newData.child('username').val() == data.child('username').val() && newData.child('createdAt').val() == data.child('createdAt').val()))",
+        "username": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 32"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "lastActive": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    },
+    "userPrivate": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "userRoles": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('userRoles').child(auth.uid).val() == 'DEVELOPER' || root.child('userRoles').child(auth.uid).val() == 'FOUNDER' || root.child('userRoles').child(auth.uid).val() == 'OWNER' || root.child('userRoles').child(auth.uid).val() == 'ADMIN')",
+        ".write": "auth != null && (root.child('userRoles').child(auth.uid).val() == 'DEVELOPER' || root.child('userRoles').child(auth.uid).val() == 'FOUNDER' || (root.child('userRoles').child(auth.uid).val() == 'OWNER' && newData.val() != 'DEVELOPER' && newData.val() != 'FOUNDER' && newData.val() != 'OWNER')) || (auth != null && auth.uid == $uid && !data.exists() && newData.val() == 'MEMBER')"
+      }
+    },
+    "usernames": {
+      "$name": {
+        ".read": false,
+        ".write": "auth != null && !data.exists() && newData.isString() && newData.val() == auth.uid"
+      }
+    },
+    "roles": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('userRoles').child(auth.uid).val() == 'DEVELOPER' || root.child('userRoles').child(auth.uid).val() == 'FOUNDER' || root.child('userRoles').child(auth.uid).val() == 'OWNER')"
+    },
+    "products": {
+      ".read": "auth != null",
+      "$pid": {
+        ".write": "auth != null && (root.child('userRoles').child(auth.uid).val() == 'DEVELOPER' || root.child('userRoles').child(auth.uid).val() == 'FOUNDER' || root.child('userRoles').child(auth.uid).val() == 'OWNER' || root.child('userRoles').child(auth.uid).val() == 'ADMIN')"
+      }
+    },
+    "videos": {
+      ".read": "auth != null",
+      "$vid": {
+        ".write": "auth != null && (root.child('userRoles').child(auth.uid).val() == 'DEVELOPER' || root.child('userRoles').child(auth.uid).val() == 'FOUNDER' || root.child('userRoles').child(auth.uid).val() == 'OWNER' || root.child('userRoles').child(auth.uid).val() == 'ADMIN')",
+        "views": {
+          ".write": "auth != null"
+        }
+      }
+    },
+    "transactions": {
+      "$tid": {
+        ".read": "auth != null && (data.child('uid').val() == auth.uid || root.child('userRoles').child(auth.uid).val() == 'DEVELOPER' || root.child('userRoles').child(auth.uid).val() == 'FOUNDER' || root.child('userRoles').child(auth.uid).val() == 'OWNER' || root.child('userRoles').child(auth.uid).val() == 'ADMIN' || root.child('userRoles').child(auth.uid).val() == 'HELPER')",
+        ".write": "auth != null && !data.exists() && newData.child('uid').val() == auth.uid && newData.child('status').val() == 'PENDING_PAYMENT'",
+        "status": {
+          ".write": "auth != null && data.parent().child('uid').val() == auth.uid && (newData.val() == 'PENDING_VERIFICATION' || newData.val() == 'CANCELLED')"
+        }
+      }
+    },
+    "watchHistory": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "favorites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    }
+  }
+}
