@@ -1,0 +1,30 @@
+MELLY STORYY OFFICIAL — PAKET FILE DATAR (TANPA FOLDER)
+
+FILE UNTUK GITHUB PAGES:
+1. index.html
+2. style.css
+3. app.js
+4. firebase.js
+
+CARA PASANG:
+1. Buka repository GitHub mellystoryy/mellystoryy.
+2. Buka tab Code.
+3. Upload keempat file di atas langsung ke halaman utama/root repository (jangan dimasukkan ke folder).
+4. Jika GitHub menanyakan penggantian file, pilih replace untuk index.html. Upload file lainnya sebagai file baru.
+5. Pastikan alamat website tetap: https://mellystoryy.github.io/mellystoryy/
+
+FILE FIREBASE:
+- database.rules.json: salin isinya ke Firebase Console > Realtime Database > Rules, lalu Publish.
+- firebase.js: periksa apiKey di Firebase Console > Project settings > Your apps. Jika salah, ganti apiKey dengan Web API key yang benar. Jangan pernah memasukkan service-account/private key ke file ini.
+
+FILE BACKEND (BUKAN UNTUK GITHUB PAGES):
+- functions-index.js adalah kode backend Cloud Functions.
+- functions-package.json adalah dependensi backend.
+- bootstrap-admin.js adalah skrip bootstrap admin.
+File backend tidak berjalan hanya dengan diunggah ke GitHub Pages. Cloud Functions memerlukan Firebase CLI dan struktur folder functions saat deploy. Simpan file backend secara privat dan jangan unggah service-account JSON atau rahasia gateway ke repository publik.
+
+CATATAN KEAMANAN:
+- Jangan gunakan aturan database yang mengizinkan semua orang membaca data pribadi.
+- Jangan menganggap bukti screenshot QRIS sebagai pembayaran terverifikasi.
+- Webhook pembayaran belum siap untuk transaksi nyata sampai signature resmi payment gateway dikonfigurasi dan diuji.
+- File ini tidak membuat atau mengaktifkan akun DEVELOPER secara otomatis. Bootstrap admin harus dijalankan melalui lingkungan tepercaya.
